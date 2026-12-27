@@ -29,6 +29,9 @@ def md_to_html(text):
 def sidebar(nav, current):
     items = []
     for key, label, sub in nav:
+        if key is None:  # a heading between groups of pages
+            items.append(f'<p class="mt-6 border-t-4 border-black px-4 pt-4 pb-1 text-sm font-extrabold uppercase tracking-wide text-black">{html.escape(label)}</p>')
+            continue
         active = key == current
         cls = ("border-l-4 border-brand bg-red-50 text-brand font-extrabold" if active
                else "border-l-4 border-transparent text-black hover:bg-gray-100 font-semibold")
@@ -68,7 +71,7 @@ def page(title, body_html, nav, current, toc=(), prev=None, nxt=None, wide=False
   <div class="mx-auto flex max-w-screen-2xl items-center gap-3 px-4 py-3">
     <button id="menu" class="lg:hidden rounded-lg border-2 border-black px-3 py-1 font-extrabold" aria-label="Menu">Menu</button>
     <a href="index.html" class="flex items-center gap-2 text-xl font-extrabold text-black no-underline"><span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-black text-white text-sm">RQ</span><span class="hidden sm:inline">{SITE_TITLE}</span></a>
-    <div class="ml-auto w-40 sm:w-72"><input id="search" type="search" placeholder="Search the reports" class="w-full rounded-lg border-2 border-black px-3 py-1.5 text-sm font-semibold text-black placeholder-black focus:outline-none focus:border-brand"></div>
+    <div class="ml-auto w-40 sm:w-72"><input id="search" type="search" placeholder="Search this site" class="w-full rounded-lg border-2 border-black px-3 py-1.5 text-sm font-semibold text-black placeholder-black focus:outline-none focus:border-brand"></div>
   </div>
 </header>
 <div class="mx-auto flex max-w-screen-2xl gap-8 px-4">
@@ -85,6 +88,7 @@ def page(title, body_html, nav, current, toc=(), prev=None, nxt=None, wide=False
 <div id="side-backdrop" class="fixed inset-0 z-20 hidden bg-black/40 lg:hidden"></div>
 <script src="assets/figures.js?v={ASSET_VERSION}"></script>
 <script src="assets/site.js?v={ASSET_VERSION}"></script>
+<script src="assets/papers.js?v={ASSET_VERSION}"></script>
 </body></html>"""
 
 
@@ -99,7 +103,7 @@ CARD = """<a href="rq{n}.html" class="group flex flex-col rounded-2xl border-2 b
 ASSET_VERSION = "0"
 
 
-def home(rows):
+def home(rows, extra=""):
     cards = []
     for n, q, key, nfig, ready in rows:
         badges = [f'<span class="rounded-full border-2 border-black px-3 py-0.5 text-xs font-extrabold text-black">{nfig} figure{"s" if nfig != 1 else ""}</span>']
@@ -110,7 +114,7 @@ def home(rows):
 <p class="mt-5 max-w-3xl text-lg font-semibold leading-relaxed text-black">Seven research questions on how VoxTell, a text-promptable 3D segmentation model, handles the words left and right on brain MRI from the Neurite-OASIS dataset.
 Pick a question to read its full report, with tables and figures. Click a figure to see it at full size, zoom in and out, drag it, and move between the figures of the page.</p>
 <div class="mt-10 grid gap-8 md:grid-cols-2 2xl:grid-cols-3">{"".join(cards)}</div>
-</section>"""
+{extra}</section>"""
 
 
 SITE_JS = """/* Sidebar search over the page text, and the mobile menu. */

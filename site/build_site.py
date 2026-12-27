@@ -1,7 +1,7 @@
 """Builds site/docs from the RQ reports so MkDocs can render the RQ Explorer website.
 The reports stay the single source: nothing in result-analysis/ is edited. This script copies each report, puts the
 figure images above their captions, links every "Figure N" mention to its figure, and writes the home page."""
-import re, shutil
+import html, re, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -126,8 +126,9 @@ def short(q, n=64):
 def main():
     import json
     import hashlib
+    import papers
     import render
-    render.ASSET_VERSION = hashlib.md5((render.EXTRA_CSS + render.SITE_JS + (HERE / "assets" / "figures.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
+    render.ASSET_VERSION = hashlib.md5((render.EXTRA_CSS + render.SITE_JS + papers.PAPERS_JS + (HERE / "assets" / "figures.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
     OUT = HERE / "_site"
     if DOCS.exists():
         shutil.rmtree(DOCS)
@@ -145,6 +146,8 @@ def main():
         pages[f"rq{n}"] = (f"RQ{n}", md, q)
         rows.append((n, q, key, len(web), ready))
     nav = [("index", "Home", "")] + [(f"rq{n}", f"RQ{n}", short(q)) for n, q, *_ in rows]
+    paper_pages, paper_rows = papers.build()
+    nav += [(None, "MICCAI VLM papers", "")] + [(key, label, sub) for key, label, sub, *_ in paper_pages]
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
     keys = [f"rq{n}" for n in range(1, N_RQ + 1)]
@@ -156,14 +159,22 @@ def main():
         (OUT / f"{key}.html").write_text(render.page(label, body, nav, key, (), prev, nxt), encoding="utf-8")
         plain = re.sub(r"<[^>]+>", " ", body)
         index.append({"key": key, "title": f"{label} {q}".lower(), "text": re.sub(r"\s+", " ", plain).lower()})
-    (OUT / "index.html").write_text(render.page("Home", render.home(rows), nav, "index", wide=True), encoding="utf-8")
+    for k, (key, label, sub, title, body) in enumerate(paper_pages):
+        prev = (paper_pages[k - 1][0], paper_pages[k - 1][1]) if k > 0 else None
+        nxt = (paper_pages[k + 1][0], paper_pages[k + 1][1]) if k < len(paper_pages) - 1 else None
+        (OUT / f"{key}.html").write_text(render.page(title, body, nav, key, (), prev, nxt, wide=k == 0), encoding="utf-8")
+        plain = " ".join(re.findall(r'data-text="([^"]*)"', body))
+        index.append({"key": key, "title": f"{title} {label}".lower(), "text": html.unescape(plain)})
+    (OUT / "index.html").write_text(render.page("Home", render.home(rows, papers.home_card(paper_rows)), nav, "index", wide=True), encoding="utf-8")
     shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "assets" / "extra.css").write_text(render.EXTRA_CSS, encoding="utf-8")
     (OUT / "assets" / "site.js").write_text(render.SITE_JS, encoding="utf-8")
     shutil.copy2(HERE / "assets" / "figures.js", OUT / "assets" / "figures.js")
+    (OUT / "assets" / "papers.js").write_text(papers.PAPERS_JS, encoding="utf-8")
+    (OUT / "assets" / "papers.json").write_text(json.dumps(paper_rows, ensure_ascii=False), encoding="utf-8")
     (OUT / "assets" / "search.json").write_text(json.dumps(index), encoding="utf-8")
     shutil.rmtree(DOCS)
-    print("built", len(pages) + 1, "pages into", OUT)
+    print("built", len(pages) + len(paper_pages) + 1, "pages into", OUT)
 
 
 if __name__ == "__main__":

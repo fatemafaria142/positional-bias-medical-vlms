@@ -29,5 +29,9 @@ Then open http://127.0.0.1:8000. The page needs internet once to load Tailwind a
 
 The site is public only if the repository is public.
 
+## MICCAI paper pages
+`papers.py` builds the "MICCAI VLM papers" section from `data/miccai_vlm_papers.json`, one paper per line. To move a paper to
+another topic, change its `k` to a key from `TOPICS` in `papers.py`. To remove a paper, delete its line.
+
 ## Update it
 Change a report or a figure, push, and the site rebuilds. A new RQ only needs a bump of `N_RQ` in `build_site.py`.

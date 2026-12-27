@@ -1,9 +1,9 @@
 """MICCAI vision-language papers for the RQ Explorer: one overview page and one page per topic, in the style of the RQ pages.
-The paper list is site/data/miccai_vlm_papers.json (one paper per line). Each paper's field "k" is the key of its topic below."""
+The paper list is site/miccai_vlm_papers.json (one paper per line). Each paper's field "k" is the key of its topic below."""
 import html, json, re
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / "data" / "miccai_vlm_papers.json"
+DATA = Path(__file__).resolve().parent / "miccai_vlm_papers.json"
 
 TOPICS = [
     ("report-generation", "Report generation", "Can a model write a correct medical report from a scan?"),

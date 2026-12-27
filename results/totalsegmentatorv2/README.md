@@ -15,6 +15,7 @@ No results are included for RQ2, RQ3, RQ7, RQ4 parts 2 and 3, or RQ5 part 2.
 
 ## Notes
 
+- Each folder has the notebook that was run. Its GitHub token was replaced with the Kaggle Secret `GITHUB_PAT`; add that secret before running it.
 - `manifest_totalsegmentator_50.csv` lists all subjects and organs and is the same for every run.
 - `rq1_image_patches.csv.gz` (7.3 GB) from RQ1 is not included because of its size.
 - In RQ4, `rq4_activation_patching.csv` has several rows that differ only in `alpha`. Include `alpha` when removing duplicates.

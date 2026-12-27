@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":6.262289244,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.262370858,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.262378265,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.262382218,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.819813288,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.819846343,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.819850282,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.819853127,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":7.905785332,"data":"Mon Nov  2 12:53:38 2026       \r\n"}
+,{"stream_name":"stdout","time":7.9058261949999995,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":7.905830342,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":7.905847057,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":7.905851396,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":7.905855387,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":7.905859433,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":7.905863406,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":7.956271823,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":7.956330829,"data":"| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":7.956336844,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":7.956340567,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":7.956344931,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":7.956348796,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":7.956352242,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":7.956355758,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":7.956359271,"data":"\r\n"}
+,{"stream_name":"stdout","time":7.956362394,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":7.956365944,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":7.956383327,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":7.956386141,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":7.956388487,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":7.956390799,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":7.956393275,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.377992408,"data":"Results will be saved under: /kaggle/working/results in subfolders rq1/ ... rq7/\n"}
+,{"stream_name":"stdout","time":8.579378992,"data":"Pinned (kept as-is): numpy==2.1.3, scipy==1.16.3, torch==2.11.0+cu128, torchvision==0.26.0+cu128, torchaudio==2.11.0+cu128, pandas==2.3.3, scikit-learn==1.6.1, scikit-image==0.25.2, pillow==13.0.0, matplotlib==3.10.0, transformers==5.16.1, tokenizers==0.23.1, huggingface-hub==1.29.0, safetensors==0.8.0, nibabel==5.4.2, SimpleITK==2.5.6, tqdm==4.67.3, requests==2.34.2\n"}
+,{"stream_name":"stdout","time":16.1779413,"data":"voxtell installed: 0.1.2 -- no restart needed.\n"}
+,{"stream_name":"stdout","time":16.873463901,"data":"cloned into /kaggle/working/research_repo\n"}
+,{"stream_name":"stderr","time":18.711169567,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":18.711203652000002,"data":"\n"}
+,{"stream_name":"stderr","time":18.711208758,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":110.957828025,"data":"downloaded to /kaggle/working/totalsegmentator_50\n"}
+,{"stream_name":"stdout","time":152.527116496,"data":"VoxTell predictor ready on cuda:0 | num_heads (RQ1 fusion channels): 32\n"}
+,{"stream_name":"stdout","time":201.798016532,"data":"text encoder: fp16 on CPU + per-prompt embedding cache; tokenizer loaded: True\n"}
+,{"stream_name":"stdout","time":201.824551923,"data":"helpers ready\n"}
+,{"stream_name":"stdout","time":201.869970963,"data":"loaded voxtell_mechanistic from /kaggle/working/research_repo/scripts/voxtell_mechanistic.py\n"}
+,{"stream_name":"stdout","time":201.870000458,"data":"loaded voxtell_experiments from /kaggle/working/research_repo/scripts/voxtell_experiments.py\n"}
+,{"stream_name":"stdout","time":201.923817832,"data":"using 15 of 50 staged subjects\n"}
+,{"stream_name":"stdout","time":201.923868305,"data":"15 subjects; bilateral organ pairs per subject (first 5 shown): {'s0011': 7, 's0058': 7, 's0223': 7, 's0250': 7, 's0310': 7}\n"}
+,{"stream_name":"stdout","time":202.225360158,"data":"visible CUDA devices: [device(type='cuda', index=0)]\n"}
+,{"stream_name":"stdout","time":202.226560573,"data":"cuda:0: 12.8 / 14.6 GiB free before loading\n"}
+,{"stream_name":"stdout","time":202.226601902,"data":"ready: 1 worker device(s) -\u003e [device(type='cuda', index=0)]\n"}
+,{"stream_name":"stdout","time":202.248868265,"data":"running 15 subjects -\u003e ['s0011', 's0058', 's0223', 's0250', 's0310', 's0344', 's0357', 's0358', 's0363', 's0407', 's0419', 's0425', 's0454', 's0461', 's0477']\n"}
+,{"stream_name":"stdout","time":202.424439887,"data":"RQ4: 0 subjects already in rq4_activation_patching.csv, 15 left to run\n"}
+,{"stream_name":"stdout","time":13022.89140138,"data":"[rq4] all 15 requested subjects processed in 12821s (854.7s/subject, 1 GPU(s))\n"}
+,{"stream_name":"stdout","time":13023.069847288,"data":"wrote 630 rows to /kaggle/working/results/rq4/rq4_layerwise_left_right_contribution.csv\n"}
+,{"stream_name":"stdout","time":13023.069873014,"data":"[rq4b] done in 0s\n"}
+,{"stream_name":"stderr","time":13029.424117244,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13029.424144925,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13029.590679804,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13029.590702391,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13030.345189585,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13030.459071262,"data":"[NbConvertApp] Writing 287192 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":13032.904002975,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13033.535549977,"data":"[NbConvertApp] Writing 593277 bytes to __results__.html\n"}
+]

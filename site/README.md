@@ -29,11 +29,5 @@ Then open http://127.0.0.1:8000. The page needs internet once to load Tailwind a
 
 The site is public only if the repository is public.
 
-## MICCAI paper pages
-A separate section in blue, with its own menu, search and address (`papers.html`). One link in the header connects it to the RQ pages.
-`papers.py` builds it from `miccai_vlm_papers.json`, one paper per line. To move a paper, change its `k` (subcategory, from `TOPICS`)
-and its `g` (sub-subcategory, from `GROUPS`). To remove a paper, delete its line. The top 50 authors are counted from the same file;
-`miccai_author_totals.json` holds each author's number of papers in all of MICCAI 2025 and 2026.
-
 ## Update it
 Change a report or a figure, push, and the site rebuilds. A new RQ only needs a bump of `N_RQ` in `build_site.py`.

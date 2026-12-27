@@ -1,7 +1,7 @@
 """Builds site/docs from the RQ reports so MkDocs can render the RQ Explorer website.
 The reports stay the single source: nothing in result-analysis/ is edited. This script copies each report, puts the
 figure images above their captions, links every "Figure N" mention to its figure, and writes the home page."""
-import html, re, shutil
+import re, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -10,6 +10,10 @@ DOCS = HERE / "docs"
 RES = ROOT / "result-analysis"
 N_RQ = 7
 
+# The MICCAI paper list moved to its own website. Its old addresses here forward to it.
+PAPERS_URL = "https://fatemafaria142.github.io/miccai-vlm-papers/"
+MOVED = ["", "authors", "report-generation", "vqa-reasoning", "pretraining", "adaptation", "text-guided-segmentation", "grounding", "trust",
+         "benchmarks", "diagnosis", "agents-retrieval", "surgery", "generation"]
 
 
 def figure_files(n):
@@ -126,9 +130,8 @@ def short(q, n=64):
 def main():
     import json
     import hashlib
-    import papers
     import render
-    render.ASSET_VERSION = hashlib.md5((render.EXTRA_CSS + render.SITE_JS + papers.PAPERS_JS + (HERE / "assets" / "figures.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
+    render.ASSET_VERSION = hashlib.md5((render.EXTRA_CSS + render.SITE_JS + (HERE / "assets" / "figures.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()[:8]
     OUT = HERE / "_site"
     if DOCS.exists():
         shutil.rmtree(DOCS)
@@ -146,7 +149,6 @@ def main():
         pages[f"rq{n}"] = (f"RQ{n}", md, q)
         rows.append((n, q, key, len(web), ready))
     nav = [("index", "Home", "")] + [(f"rq{n}", f"RQ{n}", short(q)) for n, q, *_ in rows]
-    paper_pages, paper_rows = papers.build()
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
     keys = [f"rq{n}" for n in range(1, N_RQ + 1)]
@@ -158,28 +160,19 @@ def main():
         (OUT / f"{key}.html").write_text(render.page(label, body, nav, key, (), prev, nxt), encoding="utf-8")
         plain = re.sub(r"<[^>]+>", " ", body)
         index.append({"key": key, "title": f"{label} {q}".lower(), "text": re.sub(r"\s+", " ", plain).lower()})
-    paper_index = []
-    for k, (key, label, sub, title, body, sections) in enumerate(paper_pages):
-        paper_nav = []
-        for key2, label2, sub2, *_ in paper_pages:
-            paper_nav.append((key2, label2, sub2))
-            paper_nav += sections if key2 == key else []
-        prev = (paper_pages[k - 1][0], paper_pages[k - 1][1]) if k > 0 else None
-        nxt = (paper_pages[k + 1][0], paper_pages[k + 1][1]) if k < len(paper_pages) - 1 else None
-        (OUT / f"{key}.html").write_text(render.page(title, body, paper_nav, key, (), prev, nxt, wide=k < 2, site=render.PAPER_SITE), encoding="utf-8")
-        plain = " ".join(re.findall(r'data-text="([^"]*)"', body))
-        paper_index.append({"key": key, "title": f"{title} {label}".lower(), "text": html.unescape(plain)})
     (OUT / "index.html").write_text(render.page("Home", render.home(rows), nav, "index", wide=True), encoding="utf-8")
     shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "assets" / "extra.css").write_text(render.EXTRA_CSS, encoding="utf-8")
     (OUT / "assets" / "site.js").write_text(render.SITE_JS, encoding="utf-8")
     shutil.copy2(HERE / "assets" / "figures.js", OUT / "assets" / "figures.js")
-    (OUT / "assets" / "papers.js").write_text(papers.PAPERS_JS, encoding="utf-8")
-    (OUT / "assets" / "papers.json").write_text(json.dumps(paper_rows, ensure_ascii=False), encoding="utf-8")
     (OUT / "assets" / "search.json").write_text(json.dumps(index), encoding="utf-8")
-    (OUT / "assets" / "search-papers.json").write_text(json.dumps(paper_index), encoding="utf-8")
+    for name in MOVED:
+        url = PAPERS_URL + (f"{name}.html" if name else "")
+        (OUT / (f"papers-{name}.html" if name else "papers.html")).write_text(
+            f'<!doctype html><meta charset="utf-8"><title>This page has moved</title><script>location.replace("{url}" + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="1;url={url}"><p>This page has moved to <a href="{url}">{url}</a>.</p>', encoding="utf-8")
     shutil.rmtree(DOCS)
-    print("built", len(pages) + len(paper_pages) + 1, "pages into", OUT)
+    print("built", len(pages) + 1, "pages into", OUT)
 
 
 if __name__ == "__main__":

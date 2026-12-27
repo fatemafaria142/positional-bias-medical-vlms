@@ -1,0 +1,6 @@
+﻿Share of the organ inside the block,Mean Shapley value,Median Shapley value,95% interval of the mean,Blocks with a negative Shapley value
+No voxel of the organ,0.020,0.002,0.013 to 0.026,24%
+Up to 5%,0.043,0.024,0.038 to 0.049,12%
+5% to 15%,0.087,0.076,0.082 to 0.091,3%
+15% to 30%,0.145,0.139,0.138 to 0.152,3%
+More than 30%,0.266,0.287,0.240 to 0.291,0%

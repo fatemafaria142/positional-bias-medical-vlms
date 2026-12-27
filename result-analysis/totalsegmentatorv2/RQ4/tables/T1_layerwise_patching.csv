@@ -1,0 +1,12 @@
+﻿Layers whose update is replaced,Mask moves to the other side,Mask stays on the prompted side,"Mask on both sides, on neither side or empty",Dice of the prompted side,Dice of the other side
+None (unpatched),0.0%,100.0%,0.0%,0.843 ± 0.124,0.000 ± 0.000
+Layer 0 only,0.0%,85.9%,14.1%,0.716 ± 0.238,0.006 ± 0.038
+Layer 1 only,0.0%,99.0%,1.0%,0.828 ± 0.140,0.000 ± 0.000
+Layer 2 only,0.0%,99.0%,1.0%,0.826 ± 0.142,0.000 ± 0.000
+Layer 3 only,0.0%,98.0%,2.0%,0.823 ± 0.145,0.000 ± 0.000
+Layer 4 only,0.0%,96.0%,4.0%,0.816 ± 0.152,0.000 ± 0.000
+Layer 5 only,0.0%,97.0%,3.0%,0.822 ± 0.143,0.000 ± 0.000
+Layers 3–5 together,0.0%,62.8%,37.2%,0.540 ± 0.305,0.002 ± 0.019
+Layers 0–5 together,55.8%,0.5%,43.7%,0.014 ± 0.070,0.490 ± 0.377
+Whole state at Layer 0,96.5%,0.0%,3.5%,0.000 ± 0.000,0.831 ± 0.152
+Whole state at Layer 5,96.5%,0.0%,3.5%,0.000 ± 0.000,0.831 ± 0.152

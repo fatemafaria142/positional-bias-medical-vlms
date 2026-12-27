@@ -1,0 +1,5 @@
+﻿Metric,Stage 0,Stage 1,Stage 2,Stage 3,Finest logit
+"Cosine similarity, average over the 32 channels of each stage",0.721 ± 0.040,0.824 ± 0.069,0.906 ± 0.033,0.975 ± 0.005,0.955 ± 0.014
+"Cosine similarity, lowest of the 32 channels of each stage",0.311 ± 0.144,0.415 ± 0.200,0.693 ± 0.114,0.836 ± 0.058,0.955 ± 0.014
+"Pearson correlation, average over channels",0.750 ± 0.040,0.624 ± 0.101,0.640 ± 0.064,0.757 ± 0.055,0.224 ± 0.151
+"Normalized L2 difference, average over channels",0.771 ± 0.073,0.562 ± 0.120,0.414 ± 0.076,0.216 ± 0.043,0.311 ± 0.054

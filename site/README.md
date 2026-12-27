@@ -5,7 +5,9 @@ its tables and figures. Click a figure to see it at full size and to move betwee
 (Previous and Next buttons, the left and right arrow keys, Escape to close).
 
 ## How it works
-- The reports in `result-analysis/RQn-result-analysis/RQn_report.md` are the only source. They are never edited.
+- The site has one section per dataset, listed in `DATASETS` in `build_site.py`. The reports are the only source and are never edited:
+  - Neurite-OASIS: `result-analysis/RQn-result-analysis/RQn_report.md`
+  - TotalSegmentatorV2: `result-analysis/totalsegmentatorv2/RQn/RQn_report.md`, with tables and figures made by `analyze_totalsegmentator.py`
 - `build_site.py` copies them into `site/docs/`, puts each figure image above its caption, links every "Figure N" in the text
   to its figure, and writes the home page and the table download lists.
 - `render.py` turns the markdown into HTML pages styled with Tailwind CSS (loaded from the Tailwind CDN with the typography

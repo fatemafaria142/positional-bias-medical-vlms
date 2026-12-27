@@ -1,0 +1,22 @@
+﻿Organ,Raw text cosine similarity,Raw text L2 distance,Decoder Stage 0 cosine similarity,Decoder finest logit cosine similarity,Change (finest logit minus raw text)
+Autochthon,0.763,94.8,0.678,0.945,+0.183
+Adrenal gland,0.824,81.5,0.698,0.966,+0.142
+Hip,0.825,82.1,0.665,0.958,+0.134
+Scapula,0.835,78.4,0.773,0.955,+0.119
+Clavicle,0.837,78.0,0.656,0.953,+0.116
+Kidney,0.837,78.8,0.715,0.965,+0.128
+Humerus,0.843,77.1,0.772,0.951,+0.108
+Femur,0.844,77.6,0.739,0.966,+0.123
+Lung upper lobe,0.844,76.8,0.737,0.931,+0.087
+Kidney cyst,0.849,75.4,0.735,0.949,+0.100
+Subclavian artery,0.861,72.3,0.691,0.954,+0.093
+Lung lower lobe,0.866,71.5,0.792,0.933,+0.067
+Iliac artery,0.870,70.5,0.721,0.973,+0.103
+Iliopsoas,0.873,69.6,0.739,0.953,+0.080
+Common carotid artery,0.890,63.5,0.736,0.976,+0.086
+Brachiocephalic vein,0.900,61.3,0.682,0.965,+0.064
+Iliac vein,0.902,61.4,0.762,0.976,+0.074
+Gluteus maximus,0.915,56.1,0.734,0.935,+0.020
+Gluteus medius,0.924,53.2,0.712,0.953,+0.029
+Gluteus minimus,0.930,51.8,0.691,0.952,+0.022
+Mean of 20 organs,0.862,71.6,0.721,0.956,+0.094

@@ -1,0 +1,12 @@
+﻿Layers whose update is replaced,"Left prompts, mask on the left organ","Left prompts, mask on the right organ","Left prompts, mask outside both organs","Left prompts, mask moves to the other side","Right prompts, mask on the left organ","Right prompts, mask on the right organ","Right prompts, mask outside both organs","Right prompts, mask moves to the other side"
+None (unpatched),92.6%,0.0%,7.4%,0.0%,0.0%,91.8%,8.2%,0.0%
+Layer 0 only,92.8%,1.9%,5.3%,0.0%,0.6%,93.3%,6.1%,0.0%
+Layer 1 only,93.2%,0.0%,6.8%,0.0%,0.0%,92.9%,7.1%,0.0%
+Layer 2 only,93.3%,0.0%,6.7%,0.0%,0.0%,92.8%,7.2%,0.0%
+Layer 3 only,93.3%,0.0%,6.7%,0.0%,0.0%,92.9%,7.1%,0.0%
+Layer 4 only,93.4%,0.0%,6.6%,0.0%,0.0%,92.8%,7.2%,0.0%
+Layer 5 only,93.1%,0.0%,6.9%,0.0%,0.0%,92.8%,7.2%,0.0%
+Layers 3–5 together,95.2%,0.2%,4.6%,0.0%,0.3%,95.0%,4.7%,0.0%
+Layers 0–5 together,1.5%,94.4%,4.0%,75.3%,82.1%,14.3%,3.6%,37.3%
+Whole state at Layer 0,0.0%,91.3%,8.7%,99.0%,92.9%,0.0%,7.1%,94.1%
+Whole state at Layer 5,0.0%,91.3%,8.7%,99.0%,92.9%,0.0%,7.1%,94.1%

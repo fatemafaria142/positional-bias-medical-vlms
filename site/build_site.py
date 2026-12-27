@@ -10,15 +10,20 @@ DOCS = HERE / "docs"
 RES = ROOT / "result-analysis"
 N_RQ = 7
 
+# One entry per dataset: page prefix, name, sentence for the home page, and the folder of the report of RQ n.
+DATASETS = [
+    ("rq", "Neurite-OASIS", "Brain MRI with paired left and right brain structures.", lambda n: RES / f"RQ{n}-result-analysis"),
+    ("totalsegmentator-rq", "TotalSegmentatorV2", "Whole-body CT with paired left and right organs, bones, muscles and vessels.", lambda n: RES / "totalsegmentatorv2" / f"RQ{n}"),
+]
+
 # The MICCAI paper list moved to its own website. Its old addresses here forward to it.
 PAPERS_URL = "https://fatemafaria142.github.io/miccai-vlm-papers/"
 MOVED = ["", "authors", "report-generation", "vqa-reasoning", "pretraining", "adaptation", "text-guided-segmentation", "grounding", "trust",
          "benchmarks", "diagnosis", "agents-retrieval", "surgery", "generation"]
 
 
-def figure_files(n):
+def figure_files(d):
     """{(number, letter): image path}. RQ3 keeps its organ-pair figures in figures_with_images."""
-    d = RES / f"RQ{n}-result-analysis"
     out = {}
     for p in sorted((d / "figures").glob("F*.png")):
         m = re.match(r"F(\d+)([a-z]?)_", p.name)
@@ -31,13 +36,13 @@ def figure_files(n):
     return out
 
 
-def copy_assets(n, figs):
-    dest = DOCS / "assets" / f"rq{n}"
+def copy_assets(key, figs):
+    dest = DOCS / "assets" / key
     dest.mkdir(parents=True, exist_ok=True)
     web = {}
-    for key, p in figs.items():
+    for num, p in figs.items():
         shutil.copy2(p, dest / p.name)
-        web[key] = f"assets/rq{n}/{p.name}"
+        web[num] = f"assets/{key}/{p.name}"
     return web
 
 
@@ -139,28 +144,27 @@ def main():
         for child in OUT.iterdir():
             shutil.rmtree(child) if child.is_dir() else child.unlink()
     DOCS.mkdir(parents=True)
-    rows, pages = [], {}
-    for n in range(1, N_RQ + 1):
-        web = copy_assets(n, figure_files(n))
-        rp = RES / f"RQ{n}-result-analysis" / f"RQ{n}_report.md"
-        raw = rp.read_text(encoding="utf-8")
-        md = move_definitions_last(process_report(raw, web))
-        q, key, ready = question(raw), first_finding(raw), True
-        pages[f"rq{n}"] = (f"RQ{n}", md, q)
-        rows.append((n, q, key, len(web), ready))
-    nav = [("index", "Home", "")] + [(f"rq{n}", f"RQ{n}", short(q)) for n, q, *_ in rows]
     OUT.mkdir(parents=True, exist_ok=True)
+    nav, groups, pages = [("index", "Home", "")], [], []
+    for prefix, name, about, folder in DATASETS:
+        nav.append((None, name, ""))
+        rows, keys = [], [f"{prefix}{n}" for n in range(1, N_RQ + 1)]
+        for n, key in enumerate(keys, start=1):
+            web = copy_assets(key, figure_files(folder(n)))
+            raw = (folder(n) / f"RQ{n}_report.md").read_text(encoding="utf-8")
+            q = question(raw)
+            nav.append((key, f"RQ{n}", short(q)))
+            rows.append((key, n, q, first_finding(raw), len(web)))
+            pages.append((key, n, name, move_definitions_last(process_report(raw, web)), q, keys))
+        groups.append((prefix.removesuffix("-rq") if prefix != "rq" else "neurite-oasis", name, about, rows))
     index = []
-    keys = [f"rq{n}" for n in range(1, N_RQ + 1)]
-    for key, (label, md, q) in pages.items():
-        body, _ = render.md_to_html(md)
-        k = keys.index(key) if key in keys else -1
-        prev = (keys[k - 1], keys[k - 1].upper()) if k > 0 else None
-        nxt = (keys[k + 1], keys[k + 1].upper()) if 0 <= k < len(keys) - 1 else None
-        (OUT / f"{key}.html").write_text(render.page(label, body, nav, key, (), prev, nxt), encoding="utf-8")
-        plain = re.sub(r"<[^>]+>", " ", body)
-        index.append({"key": key, "title": f"{label} {q}".lower(), "text": re.sub(r"\s+", " ", plain).lower()})
-    (OUT / "index.html").write_text(render.page("Home", render.home(rows), nav, "index", wide=True), encoding="utf-8")
+    for key, n, name, md, q, keys in pages:
+        body = f'<p class="not-prose mb-2 text-sm font-extrabold uppercase tracking-wide text-brand">{name}</p>' + render.md_to_html(md)[0]
+        prev = (keys[n - 2], f"RQ{n - 1}") if n > 1 else None
+        nxt = (keys[n], f"RQ{n + 1}") if n < N_RQ else None
+        (OUT / f"{key}.html").write_text(render.page(f"RQ{n}, {name}", body, nav, key, (), prev, nxt), encoding="utf-8")
+        index.append({"key": key, "title": f"RQ{n} {name} {q}".lower(), "text": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).lower()})
+    (OUT / "index.html").write_text(render.page("Home", render.home(groups), nav, "index", wide=True), encoding="utf-8")
     shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "assets" / "extra.css").write_text(render.EXTRA_CSS, encoding="utf-8")
     (OUT / "assets" / "site.js").write_text(render.SITE_JS, encoding="utf-8")

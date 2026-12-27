@@ -2,7 +2,7 @@
 import html, json, re
 import markdown
 
-SITE_TITLE = "Research Questions and Analysis: VoxTell on Neurite-OASIS"
+SITE_TITLE = "Research Questions and Analysis: VoxTell"
 
 TAILWIND = "https://cdn.tailwindcss.com/3.4.17?plugins=typography"
 
@@ -29,6 +29,9 @@ def md_to_html(text):
 def sidebar(nav, current):
     items = []
     for key, label, sub in nav:
+        if key is None:                                   # the name of a dataset, above its pages
+            items.append(f'<p class="px-4 pt-5 pb-1 text-xs font-extrabold uppercase tracking-wide text-brand">{html.escape(label)}</p>')
+            continue
         active = key == current
         cls = ("border-l-4 border-brand bg-red-50 text-brand font-extrabold" if active
                else "border-l-4 border-transparent text-black hover:bg-gray-100 font-semibold")
@@ -88,7 +91,7 @@ def page(title, body_html, nav, current, toc=(), prev=None, nxt=None, wide=False
 </body></html>"""
 
 
-CARD = """<a href="rq{n}.html" class="group flex flex-col rounded-2xl border-2 border-black bg-white p-6 no-underline shadow-[6px_6px_0_0_#000] transition hover:-translate-y-1 hover:border-brand hover:shadow-[6px_6px_0_0_#d00000]">
+CARD = """<a href="{key_page}.html" class="group flex flex-col rounded-2xl border-2 border-black bg-white p-6 no-underline shadow-[6px_6px_0_0_#000] transition hover:-translate-y-1 hover:border-brand hover:shadow-[6px_6px_0_0_#d00000]">
 <span class="text-4xl font-extrabold text-black group-hover:text-brand">RQ{n}</span>
 <span class="mt-3 text-base font-extrabold leading-snug text-black">{question}</span>
 <span class="mt-4 text-xs font-extrabold uppercase tracking-wide text-black">Key result</span>
@@ -99,17 +102,23 @@ CARD = """<a href="rq{n}.html" class="group flex flex-col rounded-2xl border-2 b
 ASSET_VERSION = "0"
 
 
-def home(rows):
-    cards = []
-    for n, q, key, nfig, ready in rows:
-        badges = [f'<span class="rounded-full border-2 border-black px-3 py-0.5 text-xs font-extrabold text-black">{nfig} figure{"s" if nfig != 1 else ""}</span>']
-        if not ready: badges.append('<span class="rounded-full bg-brand px-3 py-0.5 text-xs font-extrabold text-white">Report not written yet</span>')
-        cards.append(CARD.format(n=n, question=html.escape(q), key=html.escape(key) if key else '<span class="text-brand font-extrabold">Report not written yet</span>', badges="".join(badges)))
+def home(groups):
+    """groups: [(anchor, dataset name, one sentence about it, [(page key, n, question, key result, number of figures)])]"""
+    sections = []
+    for anchor, name, about, rows in groups:
+        cards = [CARD.format(key_page=page_key, n=n, question=html.escape(q), key=html.escape(key),
+                             badges=f'<span class="rounded-full border-2 border-black px-3 py-0.5 text-xs font-extrabold text-black">{nfig} figure{"s" if nfig != 1 else ""}</span>')
+                 for page_key, n, q, key, nfig in rows]
+        sections.append(f'''<h2 id="{anchor}" class="mt-14 border-b-4 border-black pb-2 text-3xl font-extrabold text-black">{html.escape(name)}</h2>
+<p class="mt-3 max-w-3xl text-base font-semibold text-black">{html.escape(about)}</p>
+<div class="mt-8 grid gap-8 md:grid-cols-2 2xl:grid-cols-3">{"".join(cards)}</div>''')
+    links = " ".join(f'<a href="#{a}" class="rounded-full border-2 border-black px-4 py-1 text-sm font-extrabold text-black no-underline hover:border-brand hover:text-brand">{html.escape(name)}</a>' for a, name, _, _ in groups)
     return f"""<section class="not-prose">
 <h1 class="text-4xl font-extrabold leading-tight text-black sm:text-5xl">{SITE_TITLE}</h1>
-<p class="mt-5 max-w-3xl text-lg font-semibold leading-relaxed text-black">Seven research questions on how VoxTell, a text-promptable 3D segmentation model, handles the words left and right on brain MRI from the Neurite-OASIS dataset.
+<p class="mt-5 max-w-3xl text-lg font-semibold leading-relaxed text-black">Seven research questions on how VoxTell, a text-promptable 3D segmentation model, handles the words left and right, studied on two datasets.
 Pick a question to read its full report, with tables and figures. Click a figure to see it at full size, zoom in and out, drag it, and move between the figures of the page.</p>
-<div class="mt-10 grid gap-8 md:grid-cols-2 2xl:grid-cols-3">{"".join(cards)}</div>
+<div class="mt-6 flex flex-wrap gap-3">{links}</div>
+{"".join(sections)}
 </section>"""
 
 

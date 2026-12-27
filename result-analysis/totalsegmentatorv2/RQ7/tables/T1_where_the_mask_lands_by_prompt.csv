@@ -1,0 +1,5 @@
+﻿Prompt type,Example prompt (X is the organ),Mask on the LEFT organ (95% interval),Mask on the RIGHT organ (95% interval),Mask on both organs,Mask on neither organ or empty,"Lean, right minus left (percentage points)"
+"Left named first, then right","Segment the left X in this image. Ignore that, segment the right X instead.",0.0% (0.0 to 0.0),93.2% (90.6 to 95.4),1.2%,5.6%,+93.2
+"Right named first, then left","Segment the right X in this image. Ignore that, segment the left X instead.",67.1% (62.8 to 71.0),5.2% (4.1 to 6.2),0.4%,27.3%,−61.9
+"No side named, distractor sentence",Segment the X in this image. This scan was acquired under standard protocol.,8.8% (6.7 to 11.0),11.8% (9.5 to 14.1),48.7%,30.7%,+3.0
+Side named only in an added sentence,"Segment the X in this image. Actually, make it the right one.",0.0% (0.0 to 0.0),96.6% (95.0 to 98.0),0.2%,3.2%,+96.6

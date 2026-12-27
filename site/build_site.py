@@ -147,7 +147,6 @@ def main():
         rows.append((n, q, key, len(web), ready))
     nav = [("index", "Home", "")] + [(f"rq{n}", f"RQ{n}", short(q)) for n, q, *_ in rows]
     paper_pages, paper_rows = papers.build()
-    nav += [(None, "MICCAI VLM papers", "")] + [(key, label, sub) for key, label, sub, *_ in paper_pages]
     OUT.mkdir(parents=True, exist_ok=True)
     index = []
     keys = [f"rq{n}" for n in range(1, N_RQ + 1)]
@@ -159,13 +158,18 @@ def main():
         (OUT / f"{key}.html").write_text(render.page(label, body, nav, key, (), prev, nxt), encoding="utf-8")
         plain = re.sub(r"<[^>]+>", " ", body)
         index.append({"key": key, "title": f"{label} {q}".lower(), "text": re.sub(r"\s+", " ", plain).lower()})
-    for k, (key, label, sub, title, body) in enumerate(paper_pages):
+    paper_index = []
+    for k, (key, label, sub, title, body, sections) in enumerate(paper_pages):
+        paper_nav = []
+        for key2, label2, sub2, *_ in paper_pages:
+            paper_nav.append((key2, label2, sub2))
+            paper_nav += sections if key2 == key else []
         prev = (paper_pages[k - 1][0], paper_pages[k - 1][1]) if k > 0 else None
         nxt = (paper_pages[k + 1][0], paper_pages[k + 1][1]) if k < len(paper_pages) - 1 else None
-        (OUT / f"{key}.html").write_text(render.page(title, body, nav, key, (), prev, nxt, wide=k == 0), encoding="utf-8")
+        (OUT / f"{key}.html").write_text(render.page(title, body, paper_nav, key, (), prev, nxt, wide=k < 2, site=render.PAPER_SITE), encoding="utf-8")
         plain = " ".join(re.findall(r'data-text="([^"]*)"', body))
-        index.append({"key": key, "title": f"{title} {label}".lower(), "text": html.unescape(plain)})
-    (OUT / "index.html").write_text(render.page("Home", render.home(rows, papers.home_card(paper_rows)), nav, "index", wide=True), encoding="utf-8")
+        paper_index.append({"key": key, "title": f"{title} {label}".lower(), "text": html.unescape(plain)})
+    (OUT / "index.html").write_text(render.page("Home", render.home(rows), nav, "index", wide=True), encoding="utf-8")
     shutil.copytree(DOCS / "assets", OUT / "assets", dirs_exist_ok=True)
     (OUT / "assets" / "extra.css").write_text(render.EXTRA_CSS, encoding="utf-8")
     (OUT / "assets" / "site.js").write_text(render.SITE_JS, encoding="utf-8")
@@ -173,6 +177,7 @@ def main():
     (OUT / "assets" / "papers.js").write_text(papers.PAPERS_JS, encoding="utf-8")
     (OUT / "assets" / "papers.json").write_text(json.dumps(paper_rows, ensure_ascii=False), encoding="utf-8")
     (OUT / "assets" / "search.json").write_text(json.dumps(index), encoding="utf-8")
+    (OUT / "assets" / "search-papers.json").write_text(json.dumps(paper_index), encoding="utf-8")
     shutil.rmtree(DOCS)
     print("built", len(pages) + len(paper_pages) + 1, "pages into", OUT)
 

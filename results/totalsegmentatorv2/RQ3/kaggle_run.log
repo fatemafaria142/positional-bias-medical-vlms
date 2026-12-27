@@ -1,0 +1,112 @@
+[{"stream_name":"stderr","time":6.473670654,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.473738494,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.473744314,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.473747944,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.041120469,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.04115463,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.041160791,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.041164463,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.121644286,"data":"Wed Oct 28 18:43:12 2026       \r\n"}
+,{"stream_name":"stdout","time":8.121681652,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.121685498,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":8.121687939,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.121691246,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":8.121708716,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":8.121712859,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":8.121716863,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":8.171498746,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.171526204,"data":"| N/A   43C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.17153122,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.171543371,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.17154769,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":8.1715514,"data":"| N/A   42C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":8.171554836,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":8.171558253,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":8.171561693,"data":"\r\n"}
+,{"stream_name":"stdout","time":8.171564778,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.171568142,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":8.171582431,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":8.171586006,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":8.171589385,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":8.17159282,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":8.171596206,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":8.589860533,"data":"Results will be saved under: /kaggle/working/results in subfolders rq1/ ... rq7/\n"}
+,{"stream_name":"stdout","time":8.790112477,"data":"Pinned (kept as-is): numpy==2.1.3, scipy==1.16.3, torch==2.11.0+cu128, torchvision==0.26.0+cu128, torchaudio==2.11.0+cu128, pandas==2.3.3, scikit-learn==1.6.1, scikit-image==0.25.2, pillow==13.0.0, matplotlib==3.10.0, transformers==5.16.1, tokenizers==0.23.1, huggingface-hub==1.29.0, safetensors==0.8.0, nibabel==5.4.2, SimpleITK==2.5.6, tqdm==4.67.3, requests==2.34.2\n"}
+,{"stream_name":"stdout","time":20.896683369,"data":"voxtell installed: 0.1.2 -- no restart needed.\n"}
+,{"stream_name":"stdout","time":21.781231964,"data":"cloned into /kaggle/working/research_repo\n"}
+,{"stream_name":"stderr","time":23.160561397,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":23.160591022,"data":"\n"}
+,{"stream_name":"stderr","time":23.160596698,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":74.5084854,"data":"downloaded to /kaggle/working/totalsegmentator_50\n"}
+,{"stream_name":"stdout","time":120.885334148,"data":"VoxTell predictor ready on cuda:0 | num_heads (RQ1 fusion channels): 32\n"}
+,{"stream_name":"stdout","time":172.297994816,"data":"text encoder: fp16 on CPU + per-prompt embedding cache; tokenizer loaded: True\n"}
+,{"stream_name":"stdout","time":172.324381127,"data":"helpers ready\n"}
+,{"stream_name":"stdout","time":172.364199579,"data":"loaded voxtell_mechanistic from /kaggle/working/research_repo/scripts/voxtell_mechanistic.py\n"}
+,{"stream_name":"stdout","time":172.364227116,"data":"loaded voxtell_experiments from /kaggle/working/research_repo/scripts/voxtell_experiments.py\n"}
+,{"stream_name":"stdout","time":172.419887698,"data":"using 50 of 50 staged subjects\n"}
+,{"stream_name":"stdout","time":172.419913004,"data":"50 subjects; bilateral organ pairs per subject (first 5 shown): {'s0011': 19, 's0058': 14, 's0223': 11, 's0250': 12, 's0310': 10}\n"}
+,{"stream_name":"stdout","time":172.704582207,"data":"visible CUDA devices: [device(type='cuda', index=0)]\n"}
+,{"stream_name":"stdout","time":172.705503225,"data":"cuda:0: 12.8 / 14.6 GiB free before loading\n"}
+,{"stream_name":"stdout","time":172.705526261,"data":"ready: 1 worker device(s) -\u003e [device(type='cuda', index=0)]\n"}
+,{"stream_name":"stdout","time":172.732873575,"data":"running the first 50 of 50 loaded subjects -\u003e ['s0011', 's0058', 's0223', 's0250', 's0310', 's0344', 's0357', 's0358', 's0363', 's0407', 's0419', 's0425', 's0454', 's0461', 's0477', 's0481', 's0511', 's0513', 's0519', 's0522', 's0573', 's0582', 's0591', 's0629', 's0649', 's0703', 's0720', 's0726', 's0727', 's0747', 's0762', 's0763', 's0777', 's0811', 's0812', 's0815', 's0859', 's0866', 's0878', 's0885', 's0903', 's0908', 's0912', 's0914', 's0915', 's0928', 's0950', 's0963', 's0965', 's0970']\n"}
+,{"stream_name":"stdout","time":172.90407855,"data":"RQ3: 0 subjects already in rq3_layer_distance_and_kl.csv, 50 left to run\n"}
+,{"stream_name":"stdout","time":660.613445904,"data":"[rq3][cuda:0] s0011: done in 488s (49 left)\n"}
+,{"stream_name":"stdout","time":908.21092782,"data":"[rq3][cuda:0] s0058: done in 248s (48 left)\n"}
+,{"stream_name":"stdout","time":955.427816997,"data":"[rq3][cuda:0] s0223: done in 47s (47 left)\n"}
+,{"stream_name":"stdout","time":1160.602834106,"data":"[rq3][cuda:0] s0250: done in 205s (46 left)\n"}
+,{"stream_name":"stdout","time":1203.504328224,"data":"[rq3][cuda:0] s0310: done in 43s (45 left)\n"}
+,{"stream_name":"stdout","time":1386.588060589,"data":"[rq3][cuda:0] s0344: done in 183s (44 left)\n"}
+,{"stream_name":"stdout","time":1461.475516038,"data":"[rq3][cuda:0] s0357: done in 75s (43 left)\n"}
+,{"stream_name":"stdout","time":1729.009976359,"data":"[rq3][cuda:0] s0358: done in 268s (42 left)\n"}
+,{"stream_name":"stdout","time":1798.393076148,"data":"[rq3][cuda:0] s0363: done in 69s (41 left)\n"}
+,{"stream_name":"stdout","time":1873.731791556,"data":"[rq3][cuda:0] s0407: done in 75s (40 left)\n"}
+,{"stream_name":"stdout","time":1913.714659355,"data":"[rq3][cuda:0] s0419: done in 40s (39 left)\n"}
+,{"stream_name":"stdout","time":1984.651578426,"data":"[rq3][cuda:0] s0425: done in 71s (38 left)\n"}
+,{"stream_name":"stdout","time":2096.242539833,"data":"[rq3][cuda:0] s0454: done in 112s (37 left)\n"}
+,{"stream_name":"stdout","time":2321.176722854,"data":"[rq3][cuda:0] s0461: done in 225s (36 left)\n"}
+,{"stream_name":"stdout","time":2538.481944128,"data":"[rq3][cuda:0] s0477: done in 217s (35 left)\n"}
+,{"stream_name":"stdout","time":2572.063156737,"data":"[rq3][cuda:0] s0481: done in 34s (34 left)\n"}
+,{"stream_name":"stdout","time":2731.069824924,"data":"[rq3][cuda:0] s0511: done in 159s (33 left)\n"}
+,{"stream_name":"stdout","time":2979.17531767,"data":"[rq3][cuda:0] s0513: done in 248s (32 left)\n"}
+,{"stream_name":"stdout","time":3205.901293877,"data":"[rq3][cuda:0] s0519: done in 227s (31 left)\n"}
+,{"stream_name":"stdout","time":3281.418905503,"data":"[rq3][cuda:0] s0522: done in 76s (30 left)\n"}
+,{"stream_name":"stdout","time":3346.062752028,"data":"[rq3][cuda:0] s0573: done in 65s (29 left)\n"}
+,{"stream_name":"stdout","time":3415.686172546,"data":"[rq3][cuda:0] s0582: done in 70s (28 left)\n"}
+,{"stream_name":"stdout","time":3687.920316949,"data":"[rq3][cuda:0] s0591: done in 272s (27 left)\n"}
+,{"stream_name":"stdout","time":3905.0014606,"data":"[rq3][cuda:0] s0629: done in 217s (26 left)\n"}
+,{"stream_name":"stdout","time":4124.40823252,"data":"[rq3][cuda:0] s0649: done in 219s (25 left)\n"}
+,{"stream_name":"stdout","time":4346.471649196,"data":"[rq3][cuda:0] s0703: done in 222s (24 left)\n"}
+,{"stream_name":"stdout","time":4784.273370621,"data":"[rq3][cuda:0] s0720: done in 438s (23 left)\n"}
+,{"stream_name":"stdout","time":5005.066875757,"data":"[rq3][cuda:0] s0726: done in 221s (22 left)\n"}
+,{"stream_name":"stdout","time":5248.17739817,"data":"[rq3][cuda:0] s0727: done in 243s (21 left)\n"}
+,{"stream_name":"stdout","time":5325.142912924,"data":"[rq3][cuda:0] s0747: done in 77s (20 left)\n"}
+,{"stream_name":"stdout","time":5571.764964428,"data":"[rq3][cuda:0] s0762: done in 247s (19 left)\n"}
+,{"stream_name":"stdout","time":6102.744375847,"data":"[rq3][cuda:0] s0763: done in 531s (18 left)\n"}
+,{"stream_name":"stdout","time":6638.017659178,"data":"[rq3][cuda:0] s0777: done in 535s (17 left)\n"}
+,{"stream_name":"stdout","time":6713.612033721,"data":"[rq3][cuda:0] s0811: done in 76s (16 left)\n"}
+,{"stream_name":"stdout","time":7261.47104892,"data":"[rq3][cuda:0] s0812: done in 548s (15 left)\n"}
+,{"stream_name":"stdout","time":7322.110517112,"data":"[rq3][cuda:0] s0815: done in 61s (14 left)\n"}
+,{"stream_name":"stdout","time":7540.886338744,"data":"[rq3][cuda:0] s0859: done in 219s (13 left)\n"}
+,{"stream_name":"stdout","time":7617.340073466,"data":"[rq3][cuda:0] s0866: done in 76s (12 left)\n"}
+,{"stream_name":"stdout","time":7840.900510582,"data":"[rq3][cuda:0] s0878: done in 224s (11 left)\n"}
+,{"stream_name":"stdout","time":8062.445366957,"data":"[rq3][cuda:0] s0885: done in 222s (10 left)\n"}
+,{"stream_name":"stdout","time":8503.483012953,"data":"[rq3][cuda:0] s0903: done in 441s (9 left)\n"}
+,{"stream_name":"stdout","time":8546.308346392,"data":"[rq3][cuda:0] s0908: done in 43s (8 left)\n"}
+,{"stream_name":"stdout","time":8769.869938276,"data":"[rq3][cuda:0] s0912: done in 224s (7 left)\n"}
+,{"stream_name":"stdout","time":8844.970656313,"data":"[rq3][cuda:0] s0914: done in 75s (6 left)\n"}
+,{"stream_name":"stdout","time":9058.527484009,"data":"[rq3][cuda:0] s0915: done in 214s (5 left)\n"}
+,{"stream_name":"stdout","time":9282.449542169,"data":"[rq3][cuda:0] s0928: done in 224s (4 left)\n"}
+,{"stream_name":"stdout","time":9514.603981588,"data":"[rq3][cuda:0] s0950: done in 232s (3 left)\n"}
+,{"stream_name":"stdout","time":9723.984309447,"data":"[rq3][cuda:0] s0963: done in 209s (2 left)\n"}
+,{"stream_name":"stdout","time":9838.420124811,"data":"[rq3][cuda:0] s0965: done in 114s (1 left)\n"}
+,{"stream_name":"stdout","time":10341.186410913,"data":"[rq3][cuda:0] s0970: done in 503s (0 left)\n"}
+,{"stream_name":"stdout","time":10341.186438009,"data":"[rq3] all 50 requested subjects processed in 10168s (203.4s/subject, 1 GPU(s))\n"}
+,{"stream_name":"stderr","time":10346.914295185,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10346.914323028,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10347.159883363,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10347.159906967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10348.051696613,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10348.168080364,"data":"[NbConvertApp] Writing 286027 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10350.589364691,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10351.441695727,"data":"[NbConvertApp] Writing 592311 bytes to __results__.html\n"}
+]
